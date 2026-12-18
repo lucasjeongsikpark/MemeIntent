@@ -1,6 +1,12 @@
 # MemeIntent
 
-**Benchmark dataset for intent description generation on internet memes.**
+Can a vision-language model infer what a meme asks readers to believe or do? **MemeIntent** pairs 950 memes with reader interpretations of the author's intent, background knowledge, image descriptions and transcribed text. The task is to generate an intent description in natural language.
+
+[Annotations](meme_intent.json) · [Image access](#getting-the-meme-images) · [Quick start](#quick-start) · [Citation](#citation) · [Google Scholar](https://scholar.google.com/scholar?q=%22MemeIntent%3A+Benchmarking+Intent+Description+Generation+for+Memes%22)
+
+**Example 69.** A couch and a comparison with wartime service suggest a specific appeal to readers — follow COVID-19 restrictions by staying home. The reference captures a reader's interpretation. The dataset does not establish the creator's private intent.
+
+For literal descriptions and implied meanings aligned with Facebook Hateful Memes, see [MemeInterpret](https://github.com/npnkhoi/MemeInterpret).
 
 This repository hosts the official dataset accompanying the SIGdial 2024 paper:
 
@@ -24,11 +30,17 @@ To support this task, we release a corpus of **950 memes** annotated with:
 
 The paper additionally establishes baseline performance on this task using state-of-the-art large language models, and shows that **retrieving the right background knowledge is critical** for generating faithful intent descriptions.
 
-## Why this dataset?
+## Testing the role of background knowledge
 
-- **Beyond hate-speech / harmful-meme detection.** Most public meme benchmarks (Hateful Memes, MAMI, SemEval-2021 Task 6, etc.) are framed as classification tasks. MemeIntent targets _generation_, requiring multimodal grounding **and** commonsense / world knowledge.
-- **Explicit background-knowledge supervision.** Each example contains the reasoning chain (`bks`) needed to bridge the gap between surface content (image + text) and author intent — useful for studying retrieval-augmented generation, chain-of-thought reasoning, and knowledge grounding in vision-language models (VLMs).
-- **Compact and high-quality.** 950 carefully annotated memes covering politics, COVID-19, anti-vaccine discourse, and other socially-relevant topics commonly found in real-world meme data.
+Use the same examples and decoding settings for each condition. Score generated descriptions against `intents` and keep those references out of the prompt.
+
+| Condition | Inputs | Question |
+| --- | --- | --- |
+| Text only | `text` | What can the model infer from the words alone? |
+| Multimodal | Image located via `img` and `text` | What does the image add? |
+| With annotated knowledge | Image, `text` and `bks` | Does supplying human-written context help? |
+
+The third condition measures performance with supplied knowledge. To evaluate retrieval, replace `bks` with retrieved passages and report that condition separately.
 
 ## Repository contents
 
@@ -130,4 +142,4 @@ If you use this dataset, please cite:
 
 ## Keywords
 
-memes · intent description · multimodal NLP · vision-language models · benchmark dataset · commonsense reasoning · background knowledge · meme understanding · meme intent detection · hateful memes · harmful memes · SIGDIAL 2024
+multimodal pragmatics · intent description generation · implicit meaning · vision-language model evaluation · background knowledge · meme understanding
